@@ -1,1 +1,1 @@
-- [website](krshe.xyz)
+- [website](https://krshe.xyz)
