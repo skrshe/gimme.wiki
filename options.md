@@ -1,16 +1,18 @@
 # Gimme
-gm - A wrapper around the whole git meta-game
+gm - a git multitool
 
 # Usage
-    gm <flags> <command> <flags> <pattern> <destination>
+    gm \<flags\> \<command\> \<flags\> \<pattern\> \<destination\>
 
-e.g gm --color=auto spawn https://domain/user/repo --spawn-wiki --license=unlicense
 # Flags
 -c --configdir \<configdir\>
     specifies a different configuration direcory for current issue of gm
     <!-- maybe keep configdir location cached at current working directory -->
 -C --color=auto
     turn on color output
+
+    auto
+
 -l --list-details
     Use a long listing format with file metadata
 -v --version
@@ -20,19 +22,19 @@ e.g gm --color=auto spawn https://domain/user/repo --spawn-wiki --license=unlice
 
 # Commands
 ## editing
-spawn <domain/repo>
+spawn \<repo\>
     spawn repo at domain. this is done by default
         -w --spawn-wiki
             spawn wiki for given repo. this is done by default if repo ends
             with .wiki
         -t --template user/repo
             use other repos as a template for this one
-        -l --license <license>
+        -l --license \<license\>
             generate license at new repo
-modify <repo>
+modify \<repo\>
     change a repo settings
-    -p --public <bool>
-config <domain>
+    -p --public \<bool\>
+config \<domain\>
     git config as well as domain account config
 graph
     spark
@@ -45,17 +47,26 @@ graph
         show file and branch hash.
     -H --history-count
         how many history items to show. default 7.
-    -c --contributer
-        show contributer name to the right
-    -d --dated <%H%M%S>
-    show date to the far right. optionaly supply date format
-    -D --direction <direction>
-alias
-    like github-cli
+    -c --laest-contributer
+        show latest contributer name to the right
+    -d --dated \<%H%M%S\>
+    show date to the far right. optionaly supply date format using linux `date`
+    command syntax
+    -D --direction \<direction\>
+alias \<command\> \<alias\>
+    alias an often used \<command\> which could have multiple options or be a
+    convoluted pipe, to `gm \<alias\>`
 breathe
     git porcelain
     -s --server
         serve git details to an external program
+
+# valid input
+https://domain.com/user/repo
+domain.com/user/repo
+user/repo
+repo.wiki
+domain.com/regex
 
 # Functionality
 - chug along like a chuchu train
@@ -86,4 +97,4 @@ database prompt user to confirm spawning of the new repo or cloning of the
 original
 
 # See also
-gh(1) hub(1) gitlab(1)
+git(1)
