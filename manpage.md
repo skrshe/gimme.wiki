@@ -2,10 +2,10 @@
 gm - a git multitool
 
 # Usage
-    gm \<flags\> \<command\> \<flags\> \<pattern\> \<destination\>
+    gm <flags> <command> <flags> <pattern> <destination>
 
 # Flags
--c --configdir \<configdir\>
+-c --configdir <configdir>
     specifies a different configuration direcory for current issue of gm
     <!-- maybe keep configdir location cached at current working directory -->
 -C --color=auto
@@ -22,19 +22,21 @@ gm - a git multitool
 
 # Commands
 ## editing
-spawn \<repo\>
+spawn <repo>
     spawn repo at domain. this is done by default
         -w --spawn-wiki
             spawn wiki for given repo. this is done by default if repo ends
             with .wiki
         -t --template user/repo
             use other repos as a template for this one
-        -l --license \<license\>
+        -l --license <license>
             generate license at new repo
-modify \<repo\>
+        -L --license-in-readme
+            append simplified license to end of readme file
+modify <repo>
     change a repo settings
-    -p --public \<bool\>
-config \<domain\>
+    -p --public <bool>
+config <domain>
     git config as well as domain account config
 graph
     spark
@@ -49,13 +51,13 @@ graph
         how many history items to show. default 7.
     -c --laest-contributer
         show latest contributer name to the right
-    -d --dated \<%H%M%S\>
+    -d --dated <%H%M%S>
     show date to the far right. optionaly supply date format using linux `date`
     command syntax
-    -D --direction \<direction\>
-alias \<command\> \<alias\>
-    alias an often used \<command\> which could have multiple options or be a
-    convoluted pipe, to `gm \<alias\>`
+    -D --direction <direction>
+alias <command> <alias>
+    alias an often used <command> which could have multiple options or be a
+    convoluted pipe, to `gm <alias>`
 breathe
     git porcelain
     -s --server
@@ -69,7 +71,6 @@ repo.wiki
 domain.com/regex
 
 # Functionality
-- chug along like a chuchu train
 - use sensible defaults
 - dont cause a mess
 
